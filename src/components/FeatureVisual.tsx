@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
 export const FEATURE_IMAGES = {
+  welcomeHero: '/src/assets/images/hero_landscape_vista_1796759701581.jpg',
   resume: '/src/assets/images/feature_resume_studio_1796754436515.jpg',
   interview: '/src/assets/images/feature_mock_interview_1796754435317.jpg',
   career: '/src/assets/images/feature_career_explorer_1796754437084.jpg',

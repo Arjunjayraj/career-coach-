@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   BarChart3,
@@ -13,6 +13,7 @@ import { useWorkspace } from '../context/WorkspaceContext';
 import { FEATURE_IMAGES, FeatureVisual } from './FeatureVisual';
 
 export function OverviewPage() {
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
   const {
     setActiveTab,
     profile,
@@ -187,32 +188,46 @@ export function OverviewPage() {
 
   return (
     <div className="space-y-8">
-      {/* Vibrant Hero Summary Row */}
-      <section className="bg-gradient-to-br from-teal-600 via-emerald-600 to-sky-600 text-white rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 shadow-lg shadow-teal-600/15">
-        <div className="space-y-2 max-w-2xl">
+      {/* Vibrant Landscape Hero Banner */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-teal-700 via-emerald-700 to-sky-700 text-white rounded-2xl p-6 sm:p-8 lg:p-10 min-h-[220px] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 shadow-lg shadow-teal-900/15">
+        {!heroImgFailed && (
+          <img
+            src={FEATURE_IMAGES.welcomeHero}
+            alt="Calm oceanic teal coastal waters reflecting lush emerald mountain ridges at golden sunrise"
+            referrerPolicy="no-referrer"
+            onError={() => setHeroImgFailed(true)}
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+        )}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-teal-950/90 via-teal-950/65 to-slate-950/25"
+        />
+
+        <div className="relative z-10 space-y-2.5 max-w-2xl">
           <p className="text-xs font-medium text-teal-100">
             {profile.currentRole} · Targeting {profile.targetRole}
           </p>
           <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white text-balance">
             Welcome back, {profile.name.split(' ')[0]}
           </h2>
-          <p className="text-sm sm:text-base text-teal-50/90 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-100/95 leading-relaxed">
             Your workspace unifies resume diagnostics, tailored ATS drafting, timed interview grading, and skill benchmarking in one loop.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
+        <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={() => setActiveTab('resume')}
-            className="px-4 py-2.5 text-sm font-semibold rounded-xl bg-white text-teal-700 hover:bg-teal-50 transition-colors whitespace-nowrap shrink-0 shadow-sm"
+            className="px-4 py-2.5 text-sm font-semibold rounded-xl bg-white text-teal-800 hover:bg-teal-50 transition-colors whitespace-nowrap shrink-0 shadow-sm"
           >
             Scan &amp; Tailor Resume
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('coach')}
-            className="px-4 py-2.5 text-sm font-semibold rounded-xl border border-white/30 bg-white/15 hover:bg-white/25 text-white transition-colors whitespace-nowrap shrink-0"
+            className="px-4 py-2.5 text-sm font-semibold rounded-xl border border-white/40 bg-slate-950/35 backdrop-blur-sm hover:bg-slate-950/55 text-white transition-colors whitespace-nowrap shrink-0"
           >
             Ask Career Coach
           </button>
