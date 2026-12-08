@@ -96,22 +96,22 @@ export function CareerCoachPage() {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-8.5rem)] min-h-[520px] bg-white/95 dark:bg-slate-900/95 border border-indigo-100 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+    <div className="flex flex-col h-[calc(100vh-8.5rem)] min-h-[520px] bg-white/95 dark:bg-slate-900/95 border border-teal-100 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
       {/* Header */}
-      <div className="px-5 py-3.5 border-b border-indigo-100/80 dark:border-slate-800 bg-gradient-to-r from-violet-50/80 via-indigo-50/60 to-transparent dark:from-violet-950/40 dark:via-indigo-950/30 dark:to-transparent flex items-center justify-between gap-4">
+      <div className="px-5 py-3.5 border-b border-teal-100/90 dark:border-slate-800 bg-gradient-to-r from-teal-50/85 via-sky-50/60 to-transparent dark:from-teal-950/40 dark:via-sky-950/30 dark:to-transparent flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 min-w-0">
           <FeatureVisual
             src={FEATURE_IMAGES.coach}
             alt="AI Career Coach"
-            fallbackGradient="bg-gradient-to-br from-violet-600 to-indigo-600"
+            fallbackGradient="bg-gradient-to-br from-teal-600 to-sky-600"
             fallbackIcon={MessageSquare}
-            className="hidden sm:block w-14 aspect-[4/3] rounded-lg border border-indigo-200/70 dark:border-slate-700 shrink-0"
+            className="hidden sm:block w-14 aspect-[4/3] rounded-lg border border-teal-200/70 dark:border-slate-700 shrink-0"
           />
           <div className="min-w-0">
             <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white truncate">
               AI Career Coach
             </h2>
-            <p className="text-xs text-violet-700 dark:text-violet-300 truncate">
+            <p className="text-xs text-teal-700 dark:text-teal-300 truncate">
               Grounded in {profile.currentRole} → {profile.targetRole}
               {resumeAnalysis ? ` · ATS ${resumeAnalysis.atsScore}/100` : ''}
             </p>
@@ -139,8 +139,8 @@ export function CareerCoachPage() {
             <div
               className={`max-w-3xl rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                 msg.role === 'user'
-                  ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm shadow-indigo-500/20'
-                  : 'bg-slate-50/90 dark:bg-slate-950/90 border border-indigo-100/80 dark:border-slate-800 text-slate-800 dark:text-slate-200'
+                  ? 'bg-gradient-to-r from-teal-600 to-sky-600 text-white shadow-sm shadow-teal-500/20'
+                  : 'bg-slate-50/90 dark:bg-slate-950/90 border border-teal-100/80 dark:border-slate-800 text-slate-800 dark:text-slate-200'
               }`}
             >
               {msg.role === 'user' ? (
@@ -179,7 +179,7 @@ export function CareerCoachPage() {
               type="button"
               disabled={streaming}
               onClick={() => sendMessage(prompt)}
-              className="px-3 py-1.5 rounded-lg border border-indigo-200/80 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-300 hover:border-violet-500 hover:bg-violet-50/60 dark:hover:bg-violet-950/40 transition-colors whitespace-nowrap shrink-0"
+              className="px-3 py-1.5 rounded-lg border border-teal-200/80 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-300 hover:border-teal-500 hover:bg-teal-50/60 dark:hover:bg-teal-950/40 transition-colors whitespace-nowrap shrink-0"
             >
               {prompt}
             </button>
@@ -199,13 +199,13 @@ export function CareerCoachPage() {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about resume improvements, role transitions, interview answers, or salary framing..."
             disabled={streaming}
-            className="flex-1 rounded-xl border border-indigo-200/80 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500"
+            className="flex-1 rounded-xl border border-teal-200/80 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500"
           />
           <button
             type="submit"
             disabled={streaming || !input.trim()}
             aria-label="Send message"
-            className="w-10 h-10 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 disabled:opacity-50 text-white flex items-center justify-center shrink-0 transition-all shadow-sm shadow-indigo-500/20"
+            className="w-10 h-10 rounded-xl bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-700 hover:to-sky-700 disabled:opacity-50 text-white flex items-center justify-center shrink-0 transition-all shadow-sm shadow-teal-500/20"
           >
             {streaming ? (
               <Loader2 className="w-4 h-4 animate-spin" />

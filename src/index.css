@@ -14,20 +14,20 @@
   }
 
   body {
-    background-color: #f4f7ff;
+    background-color: #f2fbf9;
     background-image:
-      radial-gradient(900px circle at 12% 0%, rgba(79, 70, 229, 0.09), transparent 55%),
-      radial-gradient(800px circle at 88% 8%, rgba(6, 182, 212, 0.09), transparent 52%),
-      radial-gradient(700px circle at 70% 95%, rgba(236, 72, 153, 0.06), transparent 55%);
+      radial-gradient(900px circle at 12% 0%, rgba(13, 148, 136, 0.10), transparent 55%),
+      radial-gradient(800px circle at 88% 8%, rgba(14, 165, 233, 0.08), transparent 52%),
+      radial-gradient(700px circle at 72% 95%, rgba(249, 115, 22, 0.07), transparent 55%);
     background-attachment: fixed;
   }
 
   html.dark body {
-    background-color: #070b17;
+    background-color: #061116;
     background-image:
-      radial-gradient(950px circle at 14% 0%, rgba(99, 102, 241, 0.16), transparent 55%),
-      radial-gradient(820px circle at 88% 10%, rgba(20, 184, 166, 0.12), transparent 52%),
-      radial-gradient(720px circle at 75% 95%, rgba(217, 70, 239, 0.09), transparent 55%);
+      radial-gradient(950px circle at 14% 0%, rgba(20, 184, 166, 0.16), transparent 55%),
+      radial-gradient(820px circle at 88% 10%, rgba(16, 185, 129, 0.10), transparent 52%),
+      radial-gradient(720px circle at 75% 95%, rgba(249, 115, 22, 0.08), transparent 55%);
   }
 
   h1, h2, h3, h4, .font-display {
@@ -52,11 +52,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(99, 102, 241, 0.28);
+  background: rgba(13, 148, 136, 0.30);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.48);
+  background: rgba(13, 148, 136, 0.52);
 }
 
 @media (prefers-reduced-motion: reduce) {

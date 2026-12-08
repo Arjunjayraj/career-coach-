@@ -43,9 +43,9 @@ function AuthGate() {
 
   if (!authReady || (authUser && emailVerified && profileLoading)) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950">
+      <div className="min-h-screen flex items-center justify-center bg-[#f2fbf9] dark:bg-[#061116]">
         <div className="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
-          <Loader2 className="w-4 h-4 animate-spin text-blue-700 dark:text-blue-400" />
+          <Loader2 className="w-4 h-4 animate-spin text-teal-600 dark:text-teal-400" />
           <span>Loading your CareerPilot workspace...</span>
         </div>
       </div>

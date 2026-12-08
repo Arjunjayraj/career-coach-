@@ -95,9 +95,9 @@ export function ProfileSettingsPage() {
       {/* Candidate Identity Card */}
       <form
         onSubmit={handleSave}
-        className="bg-white/95 dark:bg-slate-900/95 border border-indigo-100 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm"
+        className="bg-white/95 dark:bg-slate-900/95 border border-teal-100 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm"
       >
-        <div className="bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 p-6 text-white flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-gradient-to-r from-teal-600 via-emerald-600 to-sky-600 p-6 text-white flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             {!avatarFailed ? (
               <img
@@ -116,11 +116,11 @@ export function ProfileSettingsPage() {
               <div className="font-display text-lg font-bold text-white">
                 {form.name || 'CareerPilot Member'}
               </div>
-              <div className="text-xs text-indigo-100">
+              <div className="text-xs text-teal-100">
                 {form.currentRole || 'Role not set'} · Targeting {form.targetRole || 'Target not set'}
               </div>
               {authUser?.email && (
-                <div className="text-[11px] font-mono text-cyan-100/90 mt-0.5">
+                <div className="text-[11px] font-mono text-sky-100/90 mt-0.5">
                   Signed in as {authUser.email}
                 </div>
               )}
@@ -164,7 +164,7 @@ export function ProfileSettingsPage() {
               maxLength={120}
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
           <div>
@@ -177,7 +177,7 @@ export function ProfileSettingsPage() {
               maxLength={254}
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
           <div>
@@ -190,7 +190,7 @@ export function ProfileSettingsPage() {
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
               placeholder="+1 (555) 000-0000"
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
           <div>
@@ -203,7 +203,7 @@ export function ProfileSettingsPage() {
               value={form.location}
               onChange={(e) => setForm({ ...form, location: e.target.value })}
               placeholder="City, Country"
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
           <div>
@@ -215,7 +215,7 @@ export function ProfileSettingsPage() {
               maxLength={120}
               value={form.currentRole}
               onChange={(e) => setForm({ ...form, currentRole: e.target.value })}
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
           <div>
@@ -227,7 +227,7 @@ export function ProfileSettingsPage() {
               maxLength={120}
               value={form.targetRole}
               onChange={(e) => setForm({ ...form, targetRole: e.target.value })}
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
           <div>
@@ -239,7 +239,7 @@ export function ProfileSettingsPage() {
               maxLength={60}
               value={form.experienceYears}
               onChange={(e) => setForm({ ...form, experienceYears: e.target.value })}
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
           <div>
@@ -252,7 +252,7 @@ export function ProfileSettingsPage() {
               value={form.languages}
               onChange={(e) => setForm({ ...form, languages: e.target.value })}
               placeholder="English (Fluent)"
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
         </div>
@@ -266,7 +266,7 @@ export function ProfileSettingsPage() {
             maxLength={1000}
             value={form.skills}
             onChange={(e) => setForm({ ...form, skills: e.target.value })}
-            className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
           />
         </div>
 
@@ -279,7 +279,7 @@ export function ProfileSettingsPage() {
             maxLength={3000}
             value={form.experienceSummary}
             onChange={(e) => setForm({ ...form, experienceSummary: e.target.value })}
-            className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
           />
         </div>
 
@@ -293,7 +293,7 @@ export function ProfileSettingsPage() {
               maxLength={300}
               value={form.education}
               onChange={(e) => setForm({ ...form, education: e.target.value })}
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
           <div>
@@ -309,7 +309,7 @@ export function ProfileSettingsPage() {
                 setForm({ ...form, photoUrl: e.target.value });
               }}
               placeholder="https://..."
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
           <div>
@@ -322,7 +322,7 @@ export function ProfileSettingsPage() {
               value={form.linkedinUrl}
               onChange={(e) => setForm({ ...form, linkedinUrl: e.target.value })}
               placeholder="https://linkedin.com/in/..."
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
           <div>
@@ -335,7 +335,7 @@ export function ProfileSettingsPage() {
               value={form.portfolioUrl}
               onChange={(e) => setForm({ ...form, portfolioUrl: e.target.value })}
               placeholder="https://..."
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
           <div className="sm:col-span-2">
@@ -348,7 +348,7 @@ export function ProfileSettingsPage() {
               value={form.githubUrl}
               onChange={(e) => setForm({ ...form, githubUrl: e.target.value })}
               placeholder="https://github.com/..."
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
         </div>
@@ -357,7 +357,7 @@ export function ProfileSettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-sm shadow-indigo-500/20 whitespace-nowrap"
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-sm shadow-teal-500/20 whitespace-nowrap"
           >
             {saving ? (
               <>

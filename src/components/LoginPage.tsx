@@ -24,28 +24,28 @@ const CAPABILITIES = [
     icon: FileText,
     title: 'ATS Resume Auditing & Tailoring',
     detail: 'Parse PDF and DOCX resumes for keyword coverage, bullet rewrites, and print-ready exports.',
-    iconBg: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300',
+    iconBg: 'bg-teal-100 text-teal-700 dark:bg-teal-950/80 dark:text-teal-300',
     image: FEATURE_IMAGES.resume,
     imageAlt: 'Resume Studio workspace preview',
-    fallbackGradient: 'bg-gradient-to-br from-indigo-600 to-violet-600',
+    fallbackGradient: 'bg-gradient-to-br from-teal-600 to-emerald-600',
   },
   {
     icon: Mic,
     title: 'Calibrated Mock Interviews',
     detail: 'Run timed technical and behavioral rounds with instant rubric scoring and model answers.',
-    iconBg: 'bg-rose-100 text-rose-700 dark:bg-rose-950/80 dark:text-rose-300',
+    iconBg: 'bg-orange-100 text-orange-700 dark:bg-orange-950/80 dark:text-orange-300',
     image: FEATURE_IMAGES.interview,
     imageAlt: 'Mock Interview studio preview',
-    fallbackGradient: 'bg-gradient-to-br from-fuchsia-600 to-rose-600',
+    fallbackGradient: 'bg-gradient-to-br from-orange-500 to-rose-600',
   },
   {
     icon: Compass,
     title: 'Role & Compensation Intelligence',
     detail: 'Inspect progression ladders, adjacent role pivots, and required skill depth for any title.',
-    iconBg: 'bg-amber-100 text-amber-700 dark:bg-amber-950/80 dark:text-amber-300',
+    iconBg: 'bg-sky-100 text-sky-700 dark:bg-sky-950/80 dark:text-sky-300',
     image: FEATURE_IMAGES.career,
     imageAlt: 'Career Explorer trajectory preview',
-    fallbackGradient: 'bg-gradient-to-br from-amber-500 to-orange-600',
+    fallbackGradient: 'bg-gradient-to-br from-sky-500 to-cyan-600',
   },
   {
     icon: BarChart3,
@@ -54,7 +54,7 @@ const CAPABILITIES = [
     iconBg: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300',
     image: FEATURE_IMAGES.analytics,
     imageAlt: 'Skill Analytics radar and bar chart preview',
-    fallbackGradient: 'bg-gradient-to-br from-cyan-600 to-indigo-600',
+    fallbackGradient: 'bg-gradient-to-br from-emerald-600 to-teal-600',
   },
 ];
 
@@ -228,8 +228,8 @@ export function LoginPage() {
   return (
     <div className="min-h-screen flex flex-col text-slate-900 dark:text-slate-100">
       {/* Top Bar */}
-      <header className="h-16 px-6 lg:px-12 border-b border-indigo-100/80 dark:border-slate-800/90 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md flex items-center justify-between gap-8">
-        <span className="font-display text-lg font-bold tracking-tight bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 dark:from-indigo-400 dark:via-violet-400 dark:to-cyan-400 bg-clip-text text-transparent whitespace-nowrap shrink-0">
+      <header className="h-16 px-6 lg:px-12 border-b border-teal-100/90 dark:border-slate-800/90 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md flex items-center justify-between gap-8">
+        <span className="font-display text-lg font-bold tracking-tight bg-gradient-to-r from-teal-600 via-emerald-600 to-sky-600 dark:from-teal-400 dark:via-emerald-400 dark:to-sky-400 bg-clip-text text-transparent whitespace-nowrap shrink-0">
           CareerPilot
         </span>
 
@@ -237,7 +237,7 @@ export function LoginPage() {
           type="button"
           onClick={toggleTheme}
           aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-          className="px-3.5 py-2 rounded-lg border border-indigo-200/80 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800 inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+          className="px-3.5 py-2 rounded-lg border border-teal-200/80 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-800 inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
         >
           {theme === 'dark' ? (
             <>
@@ -246,7 +246,7 @@ export function LoginPage() {
             </>
           ) : (
             <>
-              <Moon className="w-3.5 h-3.5 text-indigo-600" />
+              <Moon className="w-3.5 h-3.5 text-teal-600" />
               <span>Dark Mode</span>
             </>
           )}
@@ -259,12 +259,12 @@ export function LoginPage() {
           {/* Left Narrative Column */}
           <div className="lg:col-span-7 space-y-8">
             <div className="space-y-4">
-              <p className="text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+              <p className="text-xs font-semibold text-teal-700 dark:text-teal-300">
                 Career Intelligence Workspace · Private Cloud Profiles
               </p>
               <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-slate-900 dark:text-white leading-[1.15] text-balance">
                 Build your next career move with{' '}
-                <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 dark:from-indigo-400 dark:via-violet-400 dark:to-cyan-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-teal-600 via-emerald-600 to-sky-600 dark:from-teal-400 dark:via-emerald-400 dark:to-sky-400 bg-clip-text text-transparent">
                   clarity and precision
                 </span>
               </h1>
@@ -273,20 +273,20 @@ export function LoginPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t border-indigo-100 dark:border-slate-800">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t border-teal-100 dark:border-slate-800">
               {CAPABILITIES.map((cap) => {
                 const Icon = cap.icon;
                 return (
                   <div
                     key={cap.title}
-                    className="bg-white/80 dark:bg-slate-900/80 border border-indigo-100/80 dark:border-slate-800 rounded-xl overflow-hidden"
+                    className="bg-white/85 dark:bg-slate-900/85 border border-teal-100/90 dark:border-slate-800 rounded-xl overflow-hidden"
                   >
                     <FeatureVisual
                       src={cap.image}
                       alt={cap.imageAlt}
                       fallbackGradient={cap.fallbackGradient}
                       fallbackIcon={Icon}
-                      className="w-full aspect-[16/10] border-b border-indigo-100/60 dark:border-slate-800"
+                      className="w-full aspect-[16/10] border-b border-teal-100/60 dark:border-slate-800"
                     />
                     <div className="p-3.5 space-y-1.5">
                       <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
@@ -309,11 +309,11 @@ export function LoginPage() {
 
           {/* Right Auth Card */}
           <div className="lg:col-span-5">
-            <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-indigo-100 dark:border-slate-800 rounded-2xl p-7 sm:p-8 space-y-5 shadow-xl shadow-indigo-950/5 dark:shadow-black/30">
+            <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-teal-100 dark:border-slate-800 rounded-2xl p-7 sm:p-8 space-y-5 shadow-xl shadow-teal-950/5 dark:shadow-black/30">
               {needsVerification ? (
                 <div className="space-y-5">
                   <div className="space-y-2">
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-900 flex items-center justify-center text-blue-700 dark:text-blue-300">
+                    <div className="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-900 flex items-center justify-center text-teal-700 dark:text-teal-300">
                       <Mail className="w-5 h-5" />
                     </div>
                     <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
@@ -350,7 +350,7 @@ export function LoginPage() {
                       type="button"
                       disabled={submitting}
                       onClick={handleCheckVerification}
-                      className="w-full py-2.5 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+                      className="w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
                     >
                       {submitting ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -463,7 +463,7 @@ export function LoginPage() {
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
                           placeholder="Jordan Rivera"
-                          className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                          className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500"
                         />
                       </div>
                     )}
@@ -484,7 +484,7 @@ export function LoginPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@company.com"
-                        className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                        className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500"
                       />
                     </div>
 
@@ -501,7 +501,7 @@ export function LoginPage() {
                             <button
                               type="button"
                               onClick={() => switchMode('reset')}
-                              className="text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+                              className="text-xs font-medium text-teal-700 dark:text-teal-400 hover:underline"
                             >
                               Forgot password?
                             </button>
@@ -517,7 +517,7 @@ export function LoginPage() {
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="Minimum 6 characters"
-                            className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 pl-3.5 pr-10 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                            className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 pl-3.5 pr-10 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500"
                           />
                           <button
                             type="button"
@@ -548,7 +548,7 @@ export function LoginPage() {
                           value={confirmPassword}
                           onChange={(e) => setConfirmPassword(e.target.value)}
                           placeholder="Re-enter your password"
-                          className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                          className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500"
                         />
                       </div>
                     )}
@@ -556,7 +556,7 @@ export function LoginPage() {
                     <button
                       type="submit"
                       disabled={submitting || googleLoading}
-                      className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-blue-600 hover:from-indigo-700 hover:via-violet-700 hover:to-blue-700 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-sm shadow-indigo-500/20 transition-all disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+                      className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-teal-600 via-emerald-600 to-sky-600 hover:from-teal-700 hover:via-emerald-700 hover:to-sky-700 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-sm shadow-teal-500/20 transition-all disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
                     >
                       {submitting ? (
                         <>
@@ -600,7 +600,7 @@ export function LoginPage() {
                         type="button"
                         disabled={submitting || googleLoading}
                         onClick={handleGoogleLogin}
-                        className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold inline-flex items-center justify-center gap-3 transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+                        className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold inline-flex items-center justify-center gap-3 transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
                       >
                         {googleLoading ? (
                           <>

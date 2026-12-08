@@ -105,9 +105,9 @@ export function SkillAnalyticsPage() {
           <FeatureVisual
             src={FEATURE_IMAGES.analytics}
             alt="Skill Analytics radar and bar charts"
-            fallbackGradient="bg-gradient-to-br from-cyan-600 to-indigo-600"
+            fallbackGradient="bg-gradient-to-br from-teal-600 to-sky-600"
             fallbackIcon={BarChart3}
-            className="hidden sm:block w-24 aspect-[4/3] rounded-xl border border-cyan-200/80 dark:border-slate-700 shrink-0 shadow-sm"
+            className="hidden sm:block w-24 aspect-[4/3] rounded-xl border border-teal-200/80 dark:border-slate-700 shrink-0 shadow-sm"
           />
           <div>
             <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
@@ -131,7 +131,7 @@ export function SkillAnalyticsPage() {
             type="button"
             disabled={loadingInsights || skills.length === 0}
             onClick={handleGenerateInsights}
-            className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-700 hover:to-indigo-700 disabled:opacity-60 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shadow-sm shadow-cyan-500/20"
+            className="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-700 hover:to-sky-700 disabled:opacity-60 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shadow-sm shadow-teal-500/20"
           >
             {loadingInsights ? (
               <>
@@ -160,16 +160,16 @@ export function SkillAnalyticsPage() {
 
       {/* Summary Row */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white/95 dark:bg-slate-900/95 border border-indigo-100 dark:border-slate-800 rounded-xl p-5">
-          <div className="text-xs font-medium text-indigo-700 dark:text-indigo-300">
+        <div className="bg-white/95 dark:bg-slate-900/95 border border-teal-100 dark:border-slate-800 rounded-xl p-5">
+          <div className="text-xs font-medium text-teal-700 dark:text-teal-300">
             Your Average Score
           </div>
           <div className="mt-1.5 font-mono text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
             {avgScore}%
           </div>
         </div>
-        <div className="bg-white/95 dark:bg-slate-900/95 border border-cyan-100 dark:border-slate-800 rounded-xl p-5">
-          <div className="text-xs font-medium text-cyan-700 dark:text-cyan-300">
+        <div className="bg-white/95 dark:bg-slate-900/95 border border-orange-100 dark:border-slate-800 rounded-xl p-5">
+          <div className="text-xs font-medium text-orange-700 dark:text-orange-300">
             Target Role Benchmark
           </div>
           <div className="mt-1.5 font-mono text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
@@ -195,21 +195,21 @@ export function SkillAnalyticsPage() {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <RadarChart data={skills}>
-                <PolarGrid stroke="rgba(99,102,241,0.22)" />
+                <PolarGrid stroke="rgba(13,148,136,0.22)" />
                 <PolarAngleAxis dataKey="name" tick={{ fontSize: 11 }} />
                 <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fontSize: 10 }} />
                 <Radar
                   name="Your Score"
                   dataKey="score"
-                  stroke="#4f46e5"
-                  fill="#4f46e5"
-                  fillOpacity={0.3}
+                  stroke="#0d9488"
+                  fill="#0d9488"
+                  fillOpacity={0.32}
                 />
                 <Radar
                   name="Target Benchmark"
                   dataKey="benchmark"
-                  stroke="#06b6d4"
-                  fill="#06b6d4"
+                  stroke="#f97316"
+                  fill="#f97316"
                   fillOpacity={0.18}
                 />
                 <Legend wrapperStyle={{ fontSize: '12px' }} />
@@ -226,16 +226,16 @@ export function SkillAnalyticsPage() {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={skills}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(99,102,241,0.18)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(13,148,136,0.18)" />
                 <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                 <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} width={28} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: '12px' }} />
-                <Bar dataKey="score" name="Your Score" fill="#4f46e5" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="score" name="Your Score" fill="#0d9488" radius={[6, 6, 0, 0]} />
                 <Bar
                   dataKey="benchmark"
                   name="Target Benchmark"
-                  fill="#06b6d4"
+                  fill="#f97316"
                   radius={[6, 6, 0, 0]}
                 />
               </BarChart>
@@ -256,7 +256,7 @@ export function SkillAnalyticsPage() {
               value={newSkillName}
               onChange={(e) => setNewSkillName(e.target.value)}
               placeholder="Add skill (e.g. Kubernetes)"
-              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
             <input
               type="number"
@@ -265,7 +265,7 @@ export function SkillAnalyticsPage() {
               value={newSkillBenchmark}
               onChange={(e) => setNewSkillBenchmark(Number(e.target.value) || 75)}
               aria-label="Target benchmark percentage"
-              className="w-20 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-20 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
             <button
               type="submit"
@@ -315,7 +315,7 @@ export function SkillAnalyticsPage() {
                   value={skill.score}
                   onChange={(e) => updateScore(idx, Number(e.target.value))}
                   aria-label={`${skill.name} proficiency`}
-                  className="w-full accent-indigo-600 cursor-pointer"
+                  className="w-full accent-teal-600 cursor-pointer"
                 />
               </div>
             );
@@ -330,7 +330,7 @@ export function SkillAnalyticsPage() {
             <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
               Prioritized Upskilling Plan
             </h3>
-            <span className="font-mono text-sm font-semibold text-cyan-700 dark:text-cyan-400 tabular-nums">
+            <span className="font-mono text-sm font-semibold text-teal-700 dark:text-teal-400 tabular-nums">
               Estimated Readiness: {analyticsInsights.overallReadinessPct}%
             </span>
           </div>

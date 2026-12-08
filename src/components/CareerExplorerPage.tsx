@@ -76,9 +76,9 @@ export function CareerExplorerPage() {
           <FeatureVisual
             src={FEATURE_IMAGES.career}
             alt="Career Explorer compass and progression charts"
-            fallbackGradient="bg-gradient-to-br from-amber-500 to-orange-600"
+            fallbackGradient="bg-gradient-to-br from-sky-500 to-cyan-600"
             fallbackIcon={Compass}
-            className="hidden sm:block w-24 aspect-[4/3] rounded-xl border border-amber-200/80 dark:border-slate-700 shrink-0 shadow-sm"
+            className="hidden sm:block w-24 aspect-[4/3] rounded-xl border border-sky-200/80 dark:border-slate-700 shrink-0 shadow-sm"
           />
           <div>
             <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
@@ -105,12 +105,12 @@ export function CareerExplorerPage() {
             value={roleInput}
             onChange={(e) => setRoleInput(e.target.value)}
             placeholder="Enter target role (e.g. Staff Backend Engineer, MLOps Engineer, Product Manager)..."
-            className="flex-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="flex-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
           />
           <button
             type="submit"
             disabled={loading}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 shadow-sm shadow-amber-500/20"
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-700 hover:to-cyan-700 disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 shadow-sm shadow-sky-500/20"
           >
             {loading ? (
               <>
@@ -137,7 +137,7 @@ export function CareerExplorerPage() {
                   setRoleInput(preset);
                   handleAnalyze(preset);
                 }}
-                className="text-amber-700 dark:text-amber-400 hover:underline font-semibold"
+                className="text-sky-700 dark:text-sky-400 hover:underline font-semibold"
               >
                 {preset}
               </button>
@@ -159,9 +159,9 @@ export function CareerExplorerPage() {
       {careerIntel ? (
         <div className="space-y-6">
           {/* Role Headline & Match */}
-          <section className="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 shadow-md shadow-amber-500/15">
+          <section className="bg-gradient-to-r from-sky-600 via-cyan-600 to-teal-600 text-white rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 shadow-md shadow-sky-500/15">
             <div className="space-y-2 max-w-3xl">
-              <div className="text-xs font-medium text-amber-50">
+              <div className="text-xs font-medium text-sky-50">
                 Target Role Intelligence · Estimated Fit:{' '}
                 <span className="font-mono font-bold text-white tabular-nums">
                   {careerIntel.matchPct}%
@@ -170,14 +170,14 @@ export function CareerExplorerPage() {
               <h3 className="font-display text-2xl font-bold text-white">
                 {careerIntel.targetRole}
               </h3>
-              <p className="text-sm text-amber-50/90 leading-relaxed">
+              <p className="text-sm text-sky-50/90 leading-relaxed">
                 {careerIntel.summary}
               </p>
             </div>
             <button
               type="button"
               onClick={() => setActiveTab('roadmap')}
-              className="px-4 py-2.5 rounded-xl bg-white text-orange-700 hover:bg-amber-50 text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm"
+              className="px-4 py-2.5 rounded-xl bg-white text-sky-700 hover:bg-sky-50 text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm"
             >
               <span>Build Roadmap</span>
               <ArrowRight className="w-4 h-4" />
@@ -251,8 +251,8 @@ export function CareerExplorerPage() {
                     onClick={() => setSelectedSkillIdx(idx)}
                     className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors ${
                       selectedSkillIdx === idx
-                        ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300'
-                        : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-amber-400'
+                        ? 'border-sky-500 bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-sky-400'
                     }`}
                   >
                     {sk.name}
@@ -319,7 +319,7 @@ export function CareerExplorerPage() {
                           setRoleInput(pivot.title);
                           handleAnalyze(pivot.title);
                         }}
-                        className="text-sm font-semibold text-amber-700 dark:text-amber-400 hover:underline text-left"
+                        className="text-sm font-semibold text-sky-700 dark:text-sky-400 hover:underline text-left"
                       >
                         {pivot.title}
                       </button>
@@ -336,13 +336,13 @@ export function CareerExplorerPage() {
           </section>
         </div>
       ) : (
-        <div className="bg-white/95 dark:bg-slate-900/95 border border-amber-100 dark:border-slate-800 rounded-2xl p-8 text-center space-y-4">
+        <div className="bg-white/95 dark:bg-slate-900/95 border border-sky-100 dark:border-slate-800 rounded-2xl p-8 text-center space-y-4">
           <FeatureVisual
             src={FEATURE_IMAGES.career}
             alt="Career Explorer compass and progression charts"
-            fallbackGradient="bg-gradient-to-br from-amber-500 to-orange-600"
+            fallbackGradient="bg-gradient-to-br from-sky-500 to-cyan-600"
             fallbackIcon={Compass}
-            className="w-44 aspect-[4/3] rounded-xl mx-auto border border-amber-200/80 dark:border-slate-700 shadow-sm"
+            className="w-44 aspect-[4/3] rounded-xl mx-auto border border-sky-200/80 dark:border-slate-700 shadow-sm"
           />
           <div className="space-y-1">
             <p className="text-sm font-semibold text-slate-900 dark:text-white">

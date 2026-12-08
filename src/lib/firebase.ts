@@ -20,11 +20,57 @@ import {
   setDoc,
   updateDoc,
 } from 'firebase/firestore';
-import firebaseConfig from '../../firebase-applet-config.json';
 import type { UserProfile } from '../types/career';
 
+interface FirebaseAppletConfig {
+  apiKey: string;
+  authDomain: string;
+  projectId: string;
+  storageBucket?: string;
+  messagingSenderId?: string;
+  appId: string;
+  firestoreDatabaseId?: string;
+}
+
+const configModules = import.meta.glob<
+  { default?: Partial<FirebaseAppletConfig> } & Partial<FirebaseAppletConfig>
+>('../../firebase-applet-config.json', { eager: true });
+const rawConfigModule = configModules['../../firebase-applet-config.json'];
+const localConfig: Partial<FirebaseAppletConfig> =
+  rawConfigModule?.default ?? rawConfigModule ?? {};
+
+const firebaseConfig: FirebaseAppletConfig = {
+  apiKey: localConfig.apiKey || import.meta.env.VITE_FIREBASE_API_KEY || '',
+  authDomain:
+    localConfig.authDomain ||
+    import.meta.env.VITE_FIREBASE_AUTH_DOMAIN ||
+    'gen-lang-client-0542674746.firebaseapp.com',
+  projectId:
+    localConfig.projectId ||
+    import.meta.env.VITE_FIREBASE_PROJECT_ID ||
+    'gen-lang-client-0542674746',
+  storageBucket:
+    localConfig.storageBucket ||
+    import.meta.env.VITE_FIREBASE_STORAGE_BUCKET ||
+    'gen-lang-client-0542674746.firebasestorage.app',
+  messagingSenderId:
+    localConfig.messagingSenderId ||
+    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID ||
+    '161638084763',
+  appId:
+    localConfig.appId ||
+    import.meta.env.VITE_FIREBASE_APP_ID ||
+    '1:161638084763:web:d3804f65e1305e2a13563e',
+  firestoreDatabaseId:
+    localConfig.firestoreDatabaseId ||
+    import.meta.env.VITE_FIREBASE_DATABASE_ID ||
+    'ai-studio-careerpilotai-0397542b-28f3-4143-a940-b85aac575024',
+};
+
 const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const db = firebaseConfig.firestoreDatabaseId
+  ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
+  : getFirestore(app);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });

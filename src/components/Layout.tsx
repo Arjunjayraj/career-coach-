@@ -94,12 +94,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex text-slate-900 dark:text-slate-100">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-indigo-100/80 dark:border-slate-800/90 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md z-30">
-        <div className="h-16 px-5 flex items-center border-b border-indigo-100/80 dark:border-slate-800/90">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-teal-100/90 dark:border-slate-800/90 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md z-30">
+        <div className="h-16 px-5 flex items-center border-b border-teal-100/90 dark:border-slate-800/90">
           <button
             type="button"
             onClick={() => handleSelectNav('overview')}
-            className="font-display text-lg font-bold tracking-tight bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 dark:from-indigo-400 dark:via-violet-400 dark:to-cyan-400 bg-clip-text text-transparent whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+            className="font-display text-lg font-bold tracking-tight bg-gradient-to-r from-teal-600 via-emerald-600 to-sky-600 dark:from-teal-400 dark:via-emerald-400 dark:to-sky-400 bg-clip-text text-transparent whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded"
           >
             CareerPilot
           </button>
@@ -114,10 +114,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 key={item.id}
                 type="button"
                 onClick={() => handleSelectNav(item.id)}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
                   active
-                    ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm shadow-indigo-500/20'
-                    : 'text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/70 dark:text-slate-400 dark:hover:text-indigo-300 dark:hover:bg-indigo-950/40'
+                    ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-sm shadow-teal-500/20'
+                    : 'text-slate-600 hover:text-teal-700 hover:bg-teal-50/75 dark:text-slate-400 dark:hover:text-teal-300 dark:hover:bg-teal-950/40'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -127,9 +127,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        <div className="p-4 border-t border-indigo-100/80 dark:border-slate-800/90 space-y-3">
-          <div className="px-2.5 py-2 rounded-xl bg-gradient-to-r from-indigo-50/90 to-cyan-50/80 dark:from-indigo-950/50 dark:to-cyan-950/30 border border-indigo-100 dark:border-indigo-900/50">
-            <div className="text-[11px] font-medium text-indigo-700 dark:text-indigo-300">
+        <div className="p-4 border-t border-teal-100/90 dark:border-slate-800/90 space-y-3">
+          <div className="px-2.5 py-2 rounded-xl bg-gradient-to-r from-teal-50/90 to-emerald-50/80 dark:from-teal-950/50 dark:to-emerald-950/30 border border-teal-100 dark:border-teal-900/50">
+            <div className="text-[11px] font-medium text-teal-700 dark:text-teal-300">
               Active Target Role
             </div>
             <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate mt-0.5">
@@ -141,7 +141,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => handleSelectNav('profile')}
-              className="flex items-center gap-2.5 min-w-0 text-left hover:opacity-85 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+              className="flex items-center gap-2.5 min-w-0 text-left hover:opacity-85 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded"
             >
               {!avatarFailed ? (
                 <img
@@ -149,10 +149,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   alt={profile.name}
                   referrerPolicy="no-referrer"
                   onError={() => setAvatarFailed(true)}
-                  className="w-8 h-8 rounded-full object-cover border-2 border-indigo-200 dark:border-indigo-800 shrink-0"
+                  className="w-8 h-8 rounded-full object-cover border-2 border-teal-200 dark:border-teal-800 shrink-0"
                 />
               ) : (
-                <span className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-white text-xs font-semibold flex items-center justify-center shrink-0">
+                <span className="w-8 h-8 rounded-full bg-gradient-to-br from-teal-600 to-emerald-600 text-white text-xs font-semibold flex items-center justify-center shrink-0">
                   {initials || 'CP'}
                 </span>
               )}
@@ -171,7 +171,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={toggleTheme}
                 aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-indigo-600 dark:text-amber-300 hover:bg-indigo-50 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-teal-600 dark:text-amber-300 hover:bg-teal-50 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
               >
                 {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
               </button>
@@ -180,7 +180,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 onClick={() => void signOut()}
                 aria-label="Sign out"
                 title="Sign out"
-                className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
               >
                 <LogOut className="w-3.5 h-3.5" />
               </button>
@@ -197,9 +197,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
             onClick={() => setMobileNavOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative w-72 max-w-[85vw] bg-white dark:bg-slate-900 border-r border-indigo-100 dark:border-slate-800 flex flex-col z-10">
-            <div className="h-16 px-5 flex items-center justify-between border-b border-indigo-100 dark:border-slate-800">
-              <span className="font-display text-lg font-bold bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 dark:from-indigo-400 dark:via-violet-400 dark:to-cyan-400 bg-clip-text text-transparent">
+          <aside className="relative w-72 max-w-[85vw] bg-white dark:bg-slate-900 border-r border-teal-100 dark:border-slate-800 flex flex-col z-10">
+            <div className="h-16 px-5 flex items-center justify-between border-b border-teal-100 dark:border-slate-800">
+              <span className="font-display text-lg font-bold bg-gradient-to-r from-teal-600 via-emerald-600 to-sky-600 dark:from-teal-400 dark:via-emerald-400 dark:to-sky-400 bg-clip-text text-transparent">
                 CareerPilot
               </span>
               <button
@@ -222,8 +222,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     onClick={() => handleSelectNav(item.id)}
                     className={`w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-all ${
                       active
-                        ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white'
-                        : 'text-slate-600 hover:bg-indigo-50/70 dark:text-slate-400 dark:hover:bg-indigo-950/40'
+                        ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white'
+                        : 'text-slate-600 hover:bg-teal-50/75 dark:text-slate-400 dark:hover:bg-teal-950/40'
                     }`}
                   >
                     <Icon className="w-4 h-4 shrink-0" />
@@ -256,7 +256,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       {/* Main Content Area */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 h-16 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-indigo-100/80 dark:border-slate-800/90 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sm:gap-8">
+        <header className="sticky top-0 z-20 h-16 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-teal-100/90 dark:border-slate-800/90 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sm:gap-8">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -267,7 +267,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <Menu className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2 text-sm min-w-0">
-              <span className="text-indigo-600/80 dark:text-indigo-400/80 font-medium hidden sm:inline whitespace-nowrap">
+              <span className="text-teal-600/85 dark:text-teal-400/85 font-medium hidden sm:inline whitespace-nowrap">
                 CareerPilot
               </span>
               <span className="text-slate-300 dark:text-slate-700 hidden sm:inline" aria-hidden="true">
@@ -280,7 +280,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="relative hidden md:block flex-1 max-w-sm">
-            <Search className="w-4 h-4 text-indigo-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-teal-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchQuery}
@@ -289,10 +289,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
               onBlur={() => setTimeout(() => setSearchFocused(false), 160)}
               placeholder="Jump to module or skill..."
               aria-label="Jump to module or skill"
-              className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-indigo-100 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/90 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-teal-100 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/90 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
             {searchFocused && searchResults.length > 0 && (
-              <div className="absolute left-0 right-0 mt-1.5 bg-white dark:bg-slate-900 border border-indigo-100 dark:border-slate-800 rounded-xl shadow-lg overflow-hidden z-40">
+              <div className="absolute left-0 right-0 mt-1.5 bg-white dark:bg-slate-900 border border-teal-100 dark:border-slate-800 rounded-xl shadow-lg overflow-hidden z-40">
                 {searchResults.map((res, idx) => (
                   <button
                     key={`${res.tab}-${idx}`}
@@ -301,7 +301,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       setActiveTab(res.tab);
                       setSearchQuery('');
                     }}
-                    className="w-full px-3.5 py-2.5 text-left hover:bg-indigo-50/70 dark:hover:bg-indigo-950/40 border-b last:border-b-0 border-slate-100 dark:border-slate-800"
+                    className="w-full px-3.5 py-2.5 text-left hover:bg-teal-50/70 dark:hover:bg-teal-950/40 border-b last:border-b-0 border-slate-100 dark:border-slate-800"
                   >
                     <div className="text-sm font-medium text-slate-900 dark:text-slate-100">
                       {res.label}
@@ -317,7 +317,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={handlePrimaryAction}
-              className="px-4 py-2 text-sm font-semibold rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-sm shadow-indigo-500/20 transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+              className="px-4 py-2 text-sm font-semibold rounded-lg bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white shadow-sm shadow-teal-500/20 transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
             >
               {activeTab === 'resume' ? 'Mock Interview' : 'Analyze Resume'}
             </button>

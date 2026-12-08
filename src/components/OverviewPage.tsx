@@ -57,9 +57,9 @@ export function OverviewPage() {
       actionLabel: resumeAnalysis ? 'View Report' : 'Scan Resume',
       onClick: () => setActiveTab('resume'),
       icon: FileText,
-      iconBg: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300',
-      barClass: 'bg-gradient-to-r from-indigo-600 to-violet-500',
-      linkClass: 'text-indigo-700 dark:text-indigo-300',
+      iconBg: 'bg-teal-100 text-teal-700 dark:bg-teal-950/70 dark:text-teal-300',
+      barClass: 'bg-gradient-to-r from-teal-600 to-emerald-500',
+      linkClass: 'text-teal-700 dark:text-teal-300',
     },
     {
       label: 'Skill Readiness',
@@ -69,9 +69,9 @@ export function OverviewPage() {
       actionLabel: 'Inspect Gaps',
       onClick: () => setActiveTab('analytics'),
       icon: BarChart3,
-      iconBg: 'bg-cyan-100 text-cyan-700 dark:bg-cyan-950/70 dark:text-cyan-300',
-      barClass: 'bg-gradient-to-r from-cyan-500 to-blue-600',
-      linkClass: 'text-cyan-700 dark:text-cyan-300',
+      iconBg: 'bg-sky-100 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300',
+      barClass: 'bg-gradient-to-r from-sky-500 to-cyan-500',
+      linkClass: 'text-sky-700 dark:text-sky-300',
     },
     {
       label: 'Roadmap Progress',
@@ -95,9 +95,9 @@ export function OverviewPage() {
       actionLabel: 'Start Practice',
       onClick: () => setActiveTab('interview'),
       icon: Mic,
-      iconBg: 'bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300',
-      barClass: 'bg-gradient-to-r from-fuchsia-600 to-rose-500',
-      linkClass: 'text-rose-700 dark:text-rose-300',
+      iconBg: 'bg-orange-100 text-orange-700 dark:bg-orange-950/70 dark:text-orange-300',
+      barClass: 'bg-gradient-to-r from-orange-500 to-rose-500',
+      linkClass: 'text-orange-700 dark:text-orange-300',
     },
   ];
 
@@ -110,10 +110,10 @@ export function OverviewPage() {
       cta: 'Open Resume Studio',
       image: FEATURE_IMAGES.resume,
       imageAlt: 'Laptop showing structured ATS resume layout on a sunlit architectural desk',
-      fallbackGradient: 'bg-gradient-to-br from-indigo-600 to-violet-600',
-      iconBg: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300',
-      hoverBorder: 'hover:border-indigo-300 dark:hover:border-indigo-700',
-      ctaColor: 'text-indigo-700 dark:text-indigo-300',
+      fallbackGradient: 'bg-gradient-to-br from-teal-600 to-emerald-600',
+      iconBg: 'bg-teal-100 text-teal-700 dark:bg-teal-950/70 dark:text-teal-300',
+      hoverBorder: 'hover:border-teal-300 dark:hover:border-teal-700',
+      ctaColor: 'text-teal-700 dark:text-teal-300',
     },
     {
       title: 'Timed Mock Interview Simulator',
@@ -123,10 +123,10 @@ export function OverviewPage() {
       cta: 'Launch Simulator',
       image: FEATURE_IMAGES.interview,
       imageAlt: 'Software engineer speaking into a studio microphone during a mock interview',
-      fallbackGradient: 'bg-gradient-to-br from-fuchsia-600 to-rose-600',
-      iconBg: 'bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300',
-      hoverBorder: 'hover:border-rose-300 dark:hover:border-rose-700',
-      ctaColor: 'text-rose-700 dark:text-rose-300',
+      fallbackGradient: 'bg-gradient-to-br from-orange-500 to-rose-600',
+      iconBg: 'bg-orange-100 text-orange-700 dark:bg-orange-950/70 dark:text-orange-300',
+      hoverBorder: 'hover:border-orange-300 dark:hover:border-orange-700',
+      ctaColor: 'text-orange-700 dark:text-orange-300',
     },
     {
       title: 'Career Explorer & Market Fit',
@@ -136,10 +136,10 @@ export function OverviewPage() {
       cta: 'Explore Roles',
       image: FEATURE_IMAGES.career,
       imageAlt: 'Steel compass resting on career trajectory and leadership progression charts',
-      fallbackGradient: 'bg-gradient-to-br from-amber-500 to-orange-600',
-      iconBg: 'bg-amber-100 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300',
-      hoverBorder: 'hover:border-amber-300 dark:hover:border-amber-700',
-      ctaColor: 'text-amber-700 dark:text-amber-300',
+      fallbackGradient: 'bg-gradient-to-br from-sky-500 to-cyan-600',
+      iconBg: 'bg-sky-100 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300',
+      hoverBorder: 'hover:border-sky-300 dark:hover:border-sky-700',
+      ctaColor: 'text-sky-700 dark:text-sky-300',
     },
     {
       title: 'Interactive Learning Roadmap',
@@ -149,7 +149,7 @@ export function OverviewPage() {
       cta: 'Manage Roadmap',
       image: FEATURE_IMAGES.roadmap,
       imageAlt: 'Grid notebook with emerald milestone markers arranged on a studio desk',
-      fallbackGradient: 'bg-gradient-to-br from-emerald-500 to-teal-600',
+      fallbackGradient: 'bg-gradient-to-br from-emerald-600 to-teal-500',
       iconBg: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300',
       hoverBorder: 'hover:border-emerald-300 dark:hover:border-emerald-700',
       ctaColor: 'text-emerald-700 dark:text-emerald-300',
@@ -161,8 +161,8 @@ export function OverviewPage() {
       tab: 'analytics' as const,
       cta: 'Analyze Skills',
       image: FEATURE_IMAGES.analytics,
-      imageAlt: 'Frameless studio monitor displaying indigo and cyan radar and bar skill charts',
-      fallbackGradient: 'bg-gradient-to-br from-cyan-600 to-indigo-600',
+      imageAlt: 'Frameless studio monitor displaying radar and bar skill charts',
+      fallbackGradient: 'bg-gradient-to-br from-teal-600 to-sky-600',
       iconBg: 'bg-cyan-100 text-cyan-700 dark:bg-cyan-950/70 dark:text-cyan-300',
       hoverBorder: 'hover:border-cyan-300 dark:hover:border-cyan-700',
       ctaColor: 'text-cyan-700 dark:text-cyan-300',
@@ -175,10 +175,10 @@ export function OverviewPage() {
       cta: 'Ask Career Coach',
       image: FEATURE_IMAGES.coach,
       imageAlt: 'Mentor and engineer reviewing a structured career plan together on a laptop',
-      fallbackGradient: 'bg-gradient-to-br from-violet-600 to-indigo-600',
-      iconBg: 'bg-violet-100 text-violet-700 dark:bg-violet-950/70 dark:text-violet-300',
-      hoverBorder: 'hover:border-violet-300 dark:hover:border-violet-700',
-      ctaColor: 'text-violet-700 dark:text-violet-300',
+      fallbackGradient: 'bg-gradient-to-br from-teal-600 to-emerald-600',
+      iconBg: 'bg-teal-100 text-teal-700 dark:bg-teal-950/70 dark:text-teal-300',
+      hoverBorder: 'hover:border-teal-300 dark:hover:border-teal-700',
+      ctaColor: 'text-teal-700 dark:text-teal-300',
     },
   ];
 
@@ -188,15 +188,15 @@ export function OverviewPage() {
   return (
     <div className="space-y-8">
       {/* Vibrant Hero Summary Row */}
-      <section className="bg-gradient-to-br from-indigo-600 via-violet-600 to-cyan-600 text-white rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 shadow-lg shadow-indigo-600/15">
+      <section className="bg-gradient-to-br from-teal-600 via-emerald-600 to-sky-600 text-white rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 shadow-lg shadow-teal-600/15">
         <div className="space-y-2 max-w-2xl">
-          <p className="text-xs font-medium text-indigo-100">
+          <p className="text-xs font-medium text-teal-100">
             {profile.currentRole} · Targeting {profile.targetRole}
           </p>
           <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white text-balance">
             Welcome back, {profile.name.split(' ')[0]}
           </h2>
-          <p className="text-sm sm:text-base text-indigo-50/90 leading-relaxed">
+          <p className="text-sm sm:text-base text-teal-50/90 leading-relaxed">
             Your workspace unifies resume diagnostics, tailored ATS drafting, timed interview grading, and skill benchmarking in one loop.
           </p>
         </div>
@@ -205,7 +205,7 @@ export function OverviewPage() {
           <button
             type="button"
             onClick={() => setActiveTab('resume')}
-            className="px-4 py-2.5 text-sm font-semibold rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 transition-colors whitespace-nowrap shrink-0 shadow-sm"
+            className="px-4 py-2.5 text-sm font-semibold rounded-xl bg-white text-teal-700 hover:bg-teal-50 transition-colors whitespace-nowrap shrink-0 shadow-sm"
           >
             Scan &amp; Tailor Resume
           </button>
@@ -368,7 +368,7 @@ export function OverviewPage() {
             <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
               Recent Workspace Activity
             </h3>
-            <span className="text-xs font-mono text-indigo-600 dark:text-indigo-400 tabular-nums">
+            <span className="text-xs font-mono text-teal-600 dark:text-teal-400 tabular-nums">
               {activities.length} logged
             </span>
           </div>

@@ -260,9 +260,9 @@ export function ResumeStudioPage() {
           <FeatureVisual
             src={FEATURE_IMAGES.resume}
             alt="Resume Studio workspace"
-            fallbackGradient="bg-gradient-to-br from-indigo-600 to-violet-600"
+            fallbackGradient="bg-gradient-to-br from-teal-600 to-emerald-600"
             fallbackIcon={FileText}
-            className="hidden sm:block w-24 aspect-[4/3] rounded-xl border border-indigo-200/80 dark:border-slate-700 shrink-0 shadow-sm"
+            className="hidden sm:block w-24 aspect-[4/3] rounded-xl border border-teal-200/80 dark:border-slate-700 shrink-0 shadow-sm"
           />
           <div>
             <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
@@ -274,14 +274,14 @@ export function ResumeStudioPage() {
           </div>
         </div>
 
-        <div className="inline-flex items-center p-1 rounded-xl bg-indigo-100/70 dark:bg-slate-800 border border-indigo-200/60 dark:border-slate-700 w-fit shrink-0">
+        <div className="inline-flex items-center p-1 rounded-xl bg-teal-100/70 dark:bg-slate-800 border border-teal-200/60 dark:border-slate-700 w-fit shrink-0">
           <button
             type="button"
             onClick={() => setMode('analyzer')}
             className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 ${
               mode === 'analyzer'
-                ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-white'
+                ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-white'
             }`}
           >
             ATS Analyzer
@@ -291,8 +291,8 @@ export function ResumeStudioPage() {
             onClick={() => setMode('builder')}
             className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 ${
               mode === 'builder'
-                ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-white'
+                ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-white'
             }`}
           >
             Tailored Builder
@@ -347,7 +347,7 @@ export function ResumeStudioPage() {
                   setResumeText(SAMPLE_RESUME);
                   setError(null);
                 }}
-                className="text-xs font-semibold text-indigo-700 dark:text-indigo-400 hover:underline w-fit"
+                className="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline w-fit"
               >
                 Load sample resume text
               </button>
@@ -373,8 +373,8 @@ export function ResumeStudioPage() {
                 }}
                 className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors ${
                   isDragging
-                    ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/30'
-                    : 'border-indigo-200 dark:border-slate-700 bg-indigo-50/25 dark:bg-indigo-950/10 hover:border-indigo-500'
+                    ? 'border-teal-600 bg-teal-50/70 dark:bg-teal-950/30'
+                    : 'border-teal-200 dark:border-slate-700 bg-teal-50/30 dark:bg-teal-950/10 hover:border-teal-500'
                 }`}
               >
                 <input
@@ -384,7 +384,7 @@ export function ResumeStudioPage() {
                   className="hidden"
                   onChange={(e) => handleFileSelect(e.target.files?.[0])}
                 />
-                <Upload className="w-7 h-7 mx-auto text-indigo-600 dark:text-indigo-400 mb-3" />
+                <Upload className="w-7 h-7 mx-auto text-teal-600 dark:text-teal-400 mb-3" />
                 {selectedFile ? (
                   <div className="space-y-1">
                     <div className="text-sm font-semibold text-slate-900 dark:text-white">
@@ -415,7 +415,7 @@ export function ResumeStudioPage() {
                   value={resumeText}
                   onChange={(e) => setResumeText(e.target.value)}
                   placeholder="Paste your resume sections (Summary, Experience, Projects, Skills, Education)..."
-                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
               </div>
             )}
@@ -430,7 +430,7 @@ export function ResumeStudioPage() {
                   value={targetRole}
                   onChange={(e) => setTargetRole(e.target.value)}
                   placeholder="e.g. Cloud & Platform Engineer"
-                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
               </div>
               <div>
@@ -442,7 +442,7 @@ export function ResumeStudioPage() {
                   value={jobDescription}
                   onChange={(e) => setJobDescription(e.target.value)}
                   placeholder="Paste key requirements or job posting text..."
-                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
               </div>
             </div>
@@ -452,7 +452,7 @@ export function ResumeStudioPage() {
                 type="button"
                 disabled={analyzing}
                 onClick={handleAnalyze}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-sm shadow-indigo-500/20 whitespace-nowrap"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-sm shadow-teal-500/20 whitespace-nowrap"
               >
                 {analyzing ? (
                   <>
@@ -501,12 +501,12 @@ export function ResumeStudioPage() {
                   {
                     label: 'Overall ATS Score',
                     val: resumeAnalysis.atsScore,
-                    bar: 'from-indigo-600 to-violet-500',
+                    bar: 'from-teal-600 to-emerald-500',
                   },
                   {
                     label: 'Keyword Alignment',
                     val: resumeAnalysis.keywordMatchPct,
-                    bar: 'from-cyan-500 to-blue-600',
+                    bar: 'from-sky-500 to-cyan-500',
                   },
                   {
                     label: 'Quantified Impact',
@@ -516,7 +516,7 @@ export function ResumeStudioPage() {
                   {
                     label: 'Structure & Formatting',
                     val: resumeAnalysis.formattingScore,
-                    bar: 'from-amber-500 to-orange-500',
+                    bar: 'from-orange-500 to-rose-500',
                   },
                 ].map((metric) => {
                   const status = getScoreStatus(metric.val);
@@ -626,7 +626,7 @@ export function ResumeStudioPage() {
                         className={`px-3 py-1.5 rounded-lg border text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${
                           alreadyTracked
                             ? 'border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400'
-                            : 'border-slate-200 dark:border-slate-700 hover:border-blue-600 text-slate-700 dark:text-slate-200'
+                            : 'border-slate-200 dark:border-slate-700 hover:border-teal-600 text-slate-700 dark:text-slate-200'
                         }`}
                       >
                         {alreadyTracked ? (
@@ -755,7 +755,7 @@ export function ResumeStudioPage() {
                   value={targetRole}
                   onChange={(e) => setTargetRole(e.target.value)}
                   placeholder="e.g. Cloud & Platform Engineer"
-                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
               </div>
               <div>
@@ -767,7 +767,7 @@ export function ResumeStudioPage() {
                   value={jobDescription}
                   onChange={(e) => setJobDescription(e.target.value)}
                   placeholder="Paste role requirements to tailor keywords..."
-                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
               </div>
             </div>
@@ -777,7 +777,7 @@ export function ResumeStudioPage() {
                 type="button"
                 disabled={building}
                 onClick={handleGenerateTailored}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-sm shadow-indigo-500/20 whitespace-nowrap"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-sm shadow-teal-500/20 whitespace-nowrap"
               >
                 {building ? (
                   <>
