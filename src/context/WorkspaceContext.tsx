@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useRef, useState } from 'r
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import {
   auth,
+  isFirebaseConfigured,
   loadOrCreateUserProfile,
   loadWorkspaceFromFirestore,
   refreshAuthUser,
@@ -159,6 +160,7 @@ function loadJson<T>(key: string, fallback: T): T {
 }
 
 interface WorkspaceContextValue {
+  firebaseConfigured: boolean;
   authReady: boolean;
   authUser: User | null;
   emailVerified: boolean;
@@ -310,6 +312,12 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
+    if (!isFirebaseConfigured || !auth) {
+      setAuthReady(true);
+      setProfileLoading(false);
+      return;
+    }
+
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setAuthUser(user);
       setEmailVerified(Boolean(user?.emailVerified));
@@ -329,7 +337,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const handleOnline = () => {
-      const user = auth.currentUser;
+      const user = auth?.currentUser;
       if (user && user.emailVerified && hydratedUidRef.current !== user.uid) {
         void hydrateUserWorkspace(user);
       }
@@ -425,19 +433,19 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   };
 
   const resendVerificationEmail = async () => {
-    if (!auth.currentUser) {
+    if (!auth?.currentUser) {
       throw new Error('No signed-in user found.');
     }
     await sendVerificationEmail(auth.currentUser);
   };
 
   const refreshEmailVerification = async () => {
-    const user = auth.currentUser;
+    const user = auth?.currentUser;
     if (!user) return false;
     const verified = await refreshAuthUser(user);
     setEmailVerified(verified);
     if (verified) {
-      setAuthUser(auth.currentUser);
+      setAuthUser(auth?.currentUser ?? user);
       await hydrateUserWorkspace(user);
     }
     return verified;
@@ -591,6 +599,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   return (
     <WorkspaceContext.Provider
       value={{
+        firebaseConfigured: isFirebaseConfigured,
         authReady,
         authUser,
         emailVerified,

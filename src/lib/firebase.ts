@@ -1,4 +1,4 @@
-import { initializeApp } from 'firebase/app';
+import { initializeApp, type FirebaseApp } from 'firebase/app';
 import {
   createUserWithEmailAndPassword,
   getAuth,
@@ -9,6 +9,7 @@ import {
   signInWithPopup,
   signOut,
   updateProfile as updateAuthProfile,
+  type Auth,
   type User,
 } from 'firebase/auth';
 import {
@@ -69,32 +70,34 @@ const firebaseConfig: FirebaseAppletConfig = {
     'ai-studio-careerpilotai-0397542b-28f3-4143-a940-b85aac575024',
 };
 
-if (!firebaseConfig.apiKey) {
+export const isFirebaseConfigured = Boolean(firebaseConfig.apiKey);
+
+if (!isFirebaseConfigured) {
   console.error(
-    'Firebase API key is missing. Set VITE_FIREBASE_API_KEY in your environment variables (e.g. Netlify Site settings > Environment variables).'
+    'Firebase API key is missing. Set VITE_FIREBASE_API_KEY in your environment variables (e.g. Netlify Site configuration > Environment variables) and trigger a fresh deploy.'
   );
 }
 
-const app = initializeApp(firebaseConfig);
+const app: FirebaseApp | null = isFirebaseConfigured ? initializeApp(firebaseConfig) : null;
 
-function createFirestoreClient(): Firestore {
+function createFirestoreClient(firebaseApp: FirebaseApp): Firestore {
   try {
     return firebaseConfig.firestoreDatabaseId
       ? initializeFirestore(
-          app,
+          firebaseApp,
           { experimentalForceLongPolling: true },
           firebaseConfig.firestoreDatabaseId
         )
-      : initializeFirestore(app, { experimentalForceLongPolling: true });
+      : initializeFirestore(firebaseApp, { experimentalForceLongPolling: true });
   } catch {
     return firebaseConfig.firestoreDatabaseId
-      ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
-      : getFirestore(app);
+      ? getFirestore(firebaseApp, firebaseConfig.firestoreDatabaseId)
+      : getFirestore(firebaseApp);
   }
 }
 
-export const db = createFirestoreClient();
-export const auth = getAuth(app);
+export const db: Firestore | null = app ? createFirestoreClient(app) : null;
+export const auth: Auth | null = app ? getAuth(app) : null;
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
@@ -132,13 +135,13 @@ export function handleFirestoreError(
   const errInfo: FirestoreErrorInfo = {
     error: error instanceof Error ? error.message : String(error),
     authInfo: {
-      userId: auth.currentUser?.uid,
-      email: auth.currentUser?.email,
-      emailVerified: auth.currentUser?.emailVerified,
-      isAnonymous: auth.currentUser?.isAnonymous,
-      tenantId: auth.currentUser?.tenantId,
+      userId: auth?.currentUser?.uid,
+      email: auth?.currentUser?.email,
+      emailVerified: auth?.currentUser?.emailVerified,
+      isAnonymous: auth?.currentUser?.isAnonymous,
+      tenantId: auth?.currentUser?.tenantId,
       providerInfo:
-        auth.currentUser?.providerData?.map((provider) => ({
+        auth?.currentUser?.providerData?.map((provider) => ({
           providerId: provider.providerId,
           email: provider.email,
         })) || [],
@@ -151,6 +154,7 @@ export function handleFirestoreError(
 }
 
 async function testConnection() {
+  if (!db) return;
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
   } catch (error) {
@@ -161,13 +165,31 @@ async function testConnection() {
 }
 void testConnection();
 
+function requireAuth(): Auth {
+  if (!auth) {
+    throw new Error(
+      'Firebase is not configured. Add VITE_FIREBASE_API_KEY in your environment variables and redeploy.'
+    );
+  }
+  return auth;
+}
+
+function requireDb(): Firestore {
+  if (!db) {
+    throw new Error(
+      'Firestore is not configured. Add VITE_FIREBASE_API_KEY in your environment variables and redeploy.'
+    );
+  }
+  return db;
+}
+
 export async function signInWithGooglePopup(): Promise<User> {
-  const result = await signInWithPopup(auth, googleProvider);
+  const result = await signInWithPopup(requireAuth(), googleProvider);
   return result.user;
 }
 
 export async function signInWithEmailPassword(email: string, password: string): Promise<User> {
-  const result = await signInWithEmailAndPassword(auth, email.trim(), password);
+  const result = await signInWithEmailAndPassword(requireAuth(), email.trim(), password);
   return result.user;
 }
 
@@ -176,7 +198,7 @@ export async function signUpWithEmailPassword(
   email: string,
   password: string
 ): Promise<User> {
-  const result = await createUserWithEmailAndPassword(auth, email.trim(), password);
+  const result = await createUserWithEmailAndPassword(requireAuth(), email.trim(), password);
   const cleanName = name.trim();
   if (cleanName) {
     await updateAuthProfile(result.user, { displayName: cleanName });
@@ -196,10 +218,11 @@ export async function refreshAuthUser(user: User): Promise<boolean> {
 }
 
 export async function resetPasswordEmail(email: string): Promise<void> {
-  await sendPasswordResetEmail(auth, email.trim());
+  await sendPasswordResetEmail(requireAuth(), email.trim());
 }
 
 export async function signOutUser(): Promise<void> {
+  if (!auth) return;
   await signOut(auth);
 }
 
@@ -221,13 +244,13 @@ export function sanitizeProfileForFirestore(
   const safeEmail =
     rawEmail.length >= 3
       ? rawEmail
-      : clampStr(auth.currentUser?.email, 254, 'user@example.com') || 'user@example.com';
+      : clampStr(auth?.currentUser?.email, 254, 'user@example.com') || 'user@example.com';
 
   const rawName = clampStr(profile.name, 120);
   const safeName =
     rawName.length >= 1
       ? rawName
-      : clampStr(auth.currentUser?.displayName, 120, 'CareerPilot Member') || 'CareerPilot Member';
+      : clampStr(auth?.currentUser?.displayName, 120, 'CareerPilot Member') || 'CareerPilot Member';
 
   return {
     uid: clampStr(uid, 128),
@@ -254,7 +277,7 @@ export async function loadOrCreateUserProfile(
   defaults: UserProfile
 ): Promise<StoredUserProfile> {
   const docPath = `users/${user.uid}`;
-  const ref = doc(db, 'users', user.uid);
+  const ref = doc(requireDb(), 'users', user.uid);
   try {
     const snap = await getDoc(ref);
     if (snap.exists()) {
@@ -303,7 +326,7 @@ export async function saveUserProfileToFirestore(
   profile: UserProfile & { photoUrl?: string }
 ): Promise<StoredUserProfile> {
   const docPath = `users/${uid}`;
-  const ref = doc(db, 'users', uid);
+  const ref = doc(requireDb(), 'users', uid);
   const sanitized = sanitizeProfileForFirestore(uid, profile);
   const { uid: _uid, ...updatableFields } = sanitized;
 
@@ -358,7 +381,7 @@ export async function loadWorkspaceFromFirestore(
   uid: string
 ): Promise<WorkspaceCloudPayload | null> {
   const docPath = `users/${uid}/workspace/current`;
-  const ref = doc(db, 'users', uid, 'workspace', 'current');
+  const ref = doc(requireDb(), 'users', uid, 'workspace', 'current');
   try {
     const snap = await getDoc(ref);
     if (!snap.exists()) return null;
@@ -385,7 +408,7 @@ export async function saveWorkspaceToFirestore(
   payload: WorkspaceCloudPayload
 ): Promise<void> {
   const docPath = `users/${uid}/workspace/current`;
-  const ref = doc(db, 'users', uid, 'workspace', 'current');
+  const ref = doc(requireDb(), 'users', uid, 'workspace', 'current');
   const clampedPayload = {
     uid: clampStr(uid, 128),
     skills: payload.skills.slice(0, 30),
