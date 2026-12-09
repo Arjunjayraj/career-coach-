@@ -53,27 +53,35 @@ export async function streamCareerChat(params: {
   const decoder = new TextDecoder();
   let buffer = '';
 
+  const processFrame = (frame: string) => {
+    const trimmed = frame.trim();
+    if (!trimmed.startsWith('data:')) return;
+    const payload = trimmed.slice(5).trim();
+    if (!payload) return;
+    const parsed = JSON.parse(payload) as { text?: string; error?: string; done?: boolean };
+    if (parsed.error) {
+      throw new Error(parsed.error);
+    }
+    if (parsed.text) {
+      params.onChunk(parsed.text);
+    }
+  };
+
   while (true) {
     const { value, done } = await reader.read();
     if (done) break;
     buffer += decoder.decode(value, { stream: true });
 
-    const lines = buffer.split('\n\n');
+    const lines = buffer.split(/\r?\n\r?\n/);
     buffer = lines.pop() || '';
 
     for (const line of lines) {
-      const trimmed = line.trim();
-      if (!trimmed.startsWith('data:')) continue;
-      const payload = trimmed.slice(5).trim();
-      if (!payload) continue;
-      const parsed = JSON.parse(payload) as { text?: string; error?: string; done?: boolean };
-      if (parsed.error) {
-        throw new Error(parsed.error);
-      }
-      if (parsed.text) {
-        params.onChunk(parsed.text);
-      }
+      processFrame(line);
     }
+  }
+
+  if (buffer.trim()) {
+    processFrame(buffer);
   }
 }
 

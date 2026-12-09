@@ -527,8 +527,8 @@ export function MockInterviewPage() {
                 </div>
               </div>
 
-              <div className="h-48 w-full">
-                <ResponsiveContainer width="100%" height="100%">
+              <div className="h-48 w-full min-w-0">
+                <ResponsiveContainer width="100%" height={192} minWidth={0}>
                   <LineChart data={chartData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" />
                     <XAxis dataKey="name" tick={{ fontSize: 11 }} />

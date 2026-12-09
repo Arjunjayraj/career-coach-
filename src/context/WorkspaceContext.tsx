@@ -279,6 +279,31 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         }
       }
       hydratedUidRef.current = user.uid;
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : String(error);
+      const isOffline =
+        msg.includes('client is offline') ||
+        msg.includes('unavailable') ||
+        msg.includes('network');
+      if (isOffline) {
+        console.warn('Cloud Firestore temporarily unreachable; using cached workspace locally.');
+      } else {
+        console.error('Failed to hydrate workspace from Firestore:', error);
+      }
+
+      // Keep local workspace usable with authenticated user details without overwriting cloud state
+      setProfile((prev) => ({
+        ...prev,
+        name:
+          prev.name && prev.name !== DEFAULT_PROFILE.name
+            ? prev.name
+            : user.displayName || prev.name,
+        email:
+          prev.email && prev.email !== DEFAULT_PROFILE.email
+            ? prev.email
+            : user.email || prev.email,
+        photoUrl: prev.photoUrl || user.photoURL || '',
+      }));
     } finally {
       setProfileLoading(false);
     }
@@ -300,6 +325,17 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     });
 
     return unsubscribe;
+  }, []);
+
+  useEffect(() => {
+    const handleOnline = () => {
+      const user = auth.currentUser;
+      if (user && user.emailVerified && hydratedUidRef.current !== user.uid) {
+        void hydrateUserWorkspace(user);
+      }
+    };
+    window.addEventListener('online', handleOnline);
+    return () => window.removeEventListener('online', handleOnline);
   }, []);
 
   useEffect(() => {

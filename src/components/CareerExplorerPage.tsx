@@ -46,7 +46,9 @@ export function CareerExplorerPage() {
       });
       setCareerIntel(data);
       setSelectedSkillIdx(0);
-      updateProfile({ ...profile, targetRole: data.targetRole });
+      void updateProfile({ ...profile, targetRole: data.targetRole }).catch((syncErr) => {
+        console.warn('Target role cloud sync skipped:', syncErr);
+      });
       logActivity(
         'career',
         `Explored ${data.targetRole}`,

@@ -192,8 +192,8 @@ export function SkillAnalyticsPage() {
           <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
             Competency Radar vs. Target Benchmark
           </h3>
-          <div className="h-72 w-full">
-            <ResponsiveContainer width="100%" height="100%">
+          <div className="h-72 w-full min-w-0">
+            <ResponsiveContainer width="100%" height={288} minWidth={0}>
               <RadarChart data={skills}>
                 <PolarGrid stroke="rgba(13,148,136,0.22)" />
                 <PolarAngleAxis dataKey="name" tick={{ fontSize: 11 }} />
@@ -223,8 +223,8 @@ export function SkillAnalyticsPage() {
           <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
             Skill Gap Comparison
           </h3>
-          <div className="h-72 w-full">
-            <ResponsiveContainer width="100%" height="100%">
+          <div className="h-72 w-full min-w-0">
+            <ResponsiveContainer width="100%" height={288} minWidth={0}>
               <BarChart data={skills}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(13,148,136,0.18)" />
                 <XAxis dataKey="name" tick={{ fontSize: 11 }} />

@@ -47,10 +47,12 @@ export function CareerCoachPage() {
       createdAt: new Date().toISOString(),
     };
 
-    const historyPayload = chatMessages.map((m) => ({
-      role: m.role,
-      content: m.content,
-    }));
+    const historyPayload = chatMessages
+      .filter((m) => m.content.trim().length > 0)
+      .map((m) => ({
+        role: m.role,
+        content: m.content,
+      }));
 
     setChatMessages((prev) => [...prev, userMsg, assistantPlaceholder]);
     setStreaming(true);

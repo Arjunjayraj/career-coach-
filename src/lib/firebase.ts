@@ -16,9 +16,11 @@ import {
   getDoc,
   getDocFromServer,
   getFirestore,
+  initializeFirestore,
   serverTimestamp,
   setDoc,
   updateDoc,
+  type Firestore,
 } from 'firebase/firestore';
 import type { UserProfile } from '../types/career';
 
@@ -67,10 +69,31 @@ const firebaseConfig: FirebaseAppletConfig = {
     'ai-studio-careerpilotai-0397542b-28f3-4143-a940-b85aac575024',
 };
 
+if (!firebaseConfig.apiKey) {
+  console.error(
+    'Firebase API key is missing. Set VITE_FIREBASE_API_KEY in your environment variables (e.g. Netlify Site settings > Environment variables).'
+  );
+}
+
 const app = initializeApp(firebaseConfig);
-export const db = firebaseConfig.firestoreDatabaseId
-  ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
-  : getFirestore(app);
+
+function createFirestoreClient(): Firestore {
+  try {
+    return firebaseConfig.firestoreDatabaseId
+      ? initializeFirestore(
+          app,
+          { experimentalForceLongPolling: true },
+          firebaseConfig.firestoreDatabaseId
+        )
+      : initializeFirestore(app, { experimentalForceLongPolling: true });
+  } catch {
+    return firebaseConfig.firestoreDatabaseId
+      ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
+      : getFirestore(app);
+  }
+}
+
+export const db = createFirestoreClient();
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
@@ -285,10 +308,19 @@ export async function saveUserProfileToFirestore(
   const { uid: _uid, ...updatableFields } = sanitized;
 
   try {
-    await updateDoc(ref, {
-      ...updatableFields,
-      updatedAt: serverTimestamp(),
-    });
+    const existing = await getDoc(ref);
+    if (!existing.exists()) {
+      await setDoc(ref, {
+        ...sanitized,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    } else {
+      await updateDoc(ref, {
+        ...updatableFields,
+        updatedAt: serverTimestamp(),
+      });
+    }
     return sanitized;
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, docPath);

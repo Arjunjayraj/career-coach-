@@ -1,13 +1,23 @@
 import React, { useState } from 'react';
+import avatarUserProfileImg from '../assets/images/avatar_user_profile_1796750964611.jpg';
+import featureCareerCoachImg from '../assets/images/feature_career_coach_1796754435642.jpg';
+import featureCareerExplorerImg from '../assets/images/feature_career_explorer_1796754437084.jpg';
+import featureLearningRoadmapImg from '../assets/images/feature_learning_roadmap_1796754436177.jpg';
+import featureMockInterviewImg from '../assets/images/feature_mock_interview_1796754435317.jpg';
+import featureResumeStudioImg from '../assets/images/feature_resume_studio_1796754436515.jpg';
+import featureSkillAnalyticsImg from '../assets/images/feature_skill_analytics_1796754436220.jpg';
+import heroLandscapeVistaImg from '../assets/images/hero_landscape_vista_1796759701581.jpg';
+
+export const USER_AVATAR_FALLBACK = avatarUserProfileImg;
 
 export const FEATURE_IMAGES = {
-  welcomeHero: '/src/assets/images/hero_landscape_vista_1796759701581.jpg',
-  resume: '/src/assets/images/feature_resume_studio_1796754436515.jpg',
-  interview: '/src/assets/images/feature_mock_interview_1796754435317.jpg',
-  career: '/src/assets/images/feature_career_explorer_1796754437084.jpg',
-  roadmap: '/src/assets/images/feature_learning_roadmap_1796754436177.jpg',
-  analytics: '/src/assets/images/feature_skill_analytics_1796754436220.jpg',
-  coach: '/src/assets/images/feature_career_coach_1796754435642.jpg',
+  welcomeHero: heroLandscapeVistaImg,
+  resume: featureResumeStudioImg,
+  interview: featureMockInterviewImg,
+  career: featureCareerExplorerImg,
+  roadmap: featureLearningRoadmapImg,
+  analytics: featureSkillAnalyticsImg,
+  coach: featureCareerCoachImg,
 } as const;
 
 interface FeatureVisualProps {

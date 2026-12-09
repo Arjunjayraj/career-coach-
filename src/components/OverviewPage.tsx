@@ -333,49 +333,66 @@ export function OverviewPage() {
       {/* Active Milestone Focus & Real Activity Log */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 bg-white/95 dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 rounded-xl p-6 space-y-4">
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
-                Current Focus · {nextPhase.durationLabel}: {nextPhase.title}
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                {nextPhase.focus}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setActiveTab('roadmap')}
-              className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline whitespace-nowrap shrink-0"
-            >
-              View full plan
-            </button>
-          </div>
+          {nextPhase ? (
+            <>
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+                    Current Focus · {nextPhase.durationLabel}: {nextPhase.title}
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    {nextPhase.focus}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('roadmap')}
+                  className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline whitespace-nowrap shrink-0"
+                >
+                  View full plan
+                </button>
+              </div>
 
-          <ul className="divide-y divide-slate-100 dark:divide-slate-800">
-            {nextPhase.deliverables.map((item, idx) => {
-              const done = (nextPhase.completedDeliverables || []).includes(idx);
-              return (
-                <li key={idx} className="py-2.5 flex items-start gap-3 text-sm">
-                  <CheckCircle2
-                    className={`w-4 h-4 mt-0.5 shrink-0 ${
-                      done
-                        ? 'text-emerald-600 dark:text-emerald-400'
-                        : 'text-slate-300 dark:text-slate-600'
-                    }`}
-                  />
-                  <span
-                    className={
-                      done
-                        ? 'line-through text-slate-400 dark:text-slate-500'
-                        : 'text-slate-700 dark:text-slate-200'
-                    }
-                  >
-                    {item}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
+              <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+                {nextPhase.deliverables.map((item, idx) => {
+                  const done = (nextPhase.completedDeliverables || []).includes(idx);
+                  return (
+                    <li key={idx} className="py-2.5 flex items-start gap-3 text-sm">
+                      <CheckCircle2
+                        className={`w-4 h-4 mt-0.5 shrink-0 ${
+                          done
+                            ? 'text-emerald-600 dark:text-emerald-400'
+                            : 'text-slate-300 dark:text-slate-600'
+                        }`}
+                      />
+                      <span
+                        className={
+                          done
+                            ? 'line-through text-slate-400 dark:text-slate-500'
+                            : 'text-slate-700 dark:text-slate-200'
+                        }
+                      >
+                        {item}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          ) : (
+            <div className="py-8 text-center space-y-2">
+              <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                No active roadmap phases yet.
+              </p>
+              <button
+                type="button"
+                onClick={() => setActiveTab('roadmap')}
+                className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
+              >
+                Generate your personalized roadmap
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="lg:col-span-5 bg-white/95 dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 rounded-xl p-6 space-y-4">

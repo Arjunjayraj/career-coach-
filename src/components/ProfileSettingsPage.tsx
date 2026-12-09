@@ -10,8 +10,9 @@ import {
   Sun,
 } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
+import { USER_AVATAR_FALLBACK } from './FeatureVisual';
 
-const FALLBACK_AVATAR = '/src/assets/images/avatar_user_profile_1796750964611.jpg';
+const FALLBACK_AVATAR = USER_AVATAR_FALLBACK;
 
 export function ProfileSettingsPage() {
   const {
@@ -37,6 +38,10 @@ export function ProfileSettingsPage() {
   }, [profile]);
 
   const avatarSrc = form.photoUrl?.trim() ? form.photoUrl.trim() : FALLBACK_AVATAR;
+
+  useEffect(() => {
+    setAvatarFailed(false);
+  }, [avatarSrc]);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();

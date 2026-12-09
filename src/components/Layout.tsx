@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
   Compass,
@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
 import type { WorkspaceTab } from '../types/career';
+import { USER_AVATAR_FALLBACK } from './FeatureVisual';
 
 interface NavItem {
   id: WorkspaceTab;
@@ -36,7 +37,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'profile', label: 'Profile & Settings', description: 'Editable profile & account', icon: Settings },
 ];
 
-const FALLBACK_AVATAR = '/src/assets/images/avatar_user_profile_1796750964611.jpg';
+const FALLBACK_AVATAR = USER_AVATAR_FALLBACK;
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const { activeTab, setActiveTab, theme, toggleTheme, profile, skills, signOut } =
@@ -48,6 +49,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   const currentNav = NAV_ITEMS.find((item) => item.id === activeTab) || NAV_ITEMS[0];
   const avatarSrc = profile.photoUrl?.trim() ? profile.photoUrl.trim() : FALLBACK_AVATAR;
+
+  useEffect(() => {
+    setAvatarFailed(false);
+  }, [avatarSrc]);
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
